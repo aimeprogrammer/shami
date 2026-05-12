@@ -1,0 +1,419 @@
+/**
+ * Modern App Styles with Glassmorphism Design
+ * Production-ready weather application UI
+ */
+
+:root {
+  /* Cyberpunk Neon Palette */
+  --primary-color: #00ffff;        /* Cyan neon */
+  --secondary-color: #ff00ff;      /* Magenta neon */
+  --success-color: #00ff41;        /* Lime green neon */
+  --danger-color: #ff006e;         /* Hot pink neon */
+  --warning-color: #ffed4e;        /* Electric yellow */
+  --info-color: #00ffff;           /* Cyan neon */
+  
+  /* Dark backgrounds */
+  --bg-light: #0a0e27;             /* Very dark blue-black */
+  --bg-dark: #000000;              /* Pure black */
+  --text-light: #00ffff;           /* Cyan text */
+  --text-dark: #ff00ff;            /* Magenta text */
+  
+  /* Neon glass effect */
+  --glass-light: rgba(0, 255, 255, 0.1);
+  --glass-dark: rgba(0, 0, 0, 0.8);
+  
+  /* Neon glows */
+  --glow-cyan: 0 0 20px rgba(0, 255, 255, 0.6);
+  --glow-magenta: 0 0 20px rgba(255, 0, 255, 0.6);
+  --glow-green: 0 0 20px rgba(0, 255, 65, 0.6);
+  --glow-pink: 0 0 20px rgba(255, 0, 110, 0.6);
+  
+  --spacing-xs: 4px;
+  --spacing-sm: 8px;
+  --spacing-md: 16px;
+  --spacing-lg: 24px;
+  --spacing-xl: 32px;
+  
+  --radius-sm: 2px;
+  --radius-md: 4px;
+  --radius-lg: 8px;
+  
+  --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  --shadow-sm: 0 0 10px rgba(0, 255, 255, 0.2);
+  --shadow-md: var(--glow-cyan);
+  --shadow-lg: 0 0 30px rgba(0, 255, 255, 0.4);
+}
+
+[data-theme="dark"] {
+  --bg-light: #0a0e27;
+  --bg-dark: #000000;
+  --text-light: #00ffff;
+  --text-dark: #ff00ff;
+  --glass-light: rgba(0, 255, 255, 0.08);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html, body {
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: linear-gradient(135deg, var(--bg-light), var(--bg-dark));
+  color: var(--text-light);
+  transition: var(--transition);
+}
+
+/* ============================================ */
+/* MAIN APP CONTAINER */
+/* ============================================ */
+
+.app-container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+}
+
+[data-theme="dark"] .app-container {
+  background: linear-gradient(135deg, #1a1a1a 0%, #0d0d0d 100%);
+}
+
+/* ============================================ */
+/* WEATHER-DRIVEN THEMES (Clouds/Climate) */
+/* ============================================ */
+
+:root {
+  --weather-accent: var(--primary-color);
+}
+
+/* Light mode weather palettes */
+.app-container {
+  transition: background 350ms ease, color 350ms ease;
+}
+
+html[data-weather-theme="clear"] {
+  --weather-accent: #ffb300;
+}
+
+html[data-weather-theme="cloudy"] {
+  --weather-accent: #90a4ae;
+}
+
+html[data-weather-theme="rain"] {
+  --weather-accent: #4fc3f7;
+}
+
+html[data-weather-theme="snow"] {
+  --weather-accent: #e0f7fa;
+}
+
+html[data-weather-theme="mist"] {
+  --weather-accent: #b0bec5;
+}
+
+html[data-weather-theme="storm"] {
+  --weather-accent: #ff7043;
+}
+
+/* Apply accent to shared button styles by remapping --primary-color */
+html[data-weather-theme] {
+  --primary-color: var(--weather-accent);
+}
+
+/* Subtle background shifts (no extra app refactor needed) */
+html[data-weather-theme="clear"] body {
+  background: linear-gradient(135deg, #fffde7 0%, var(--bg-dark) 100%);
+}
+
+html[data-weather-theme="cloudy"] body {
+  background: linear-gradient(135deg, #eceff1 0%, var(--bg-dark) 100%);
+}
+
+html[data-weather-theme="rain"] body {
+  background: linear-gradient(135deg, #e3f2fd 0%, var(--bg-dark) 100%);
+}
+
+html[data-weather-theme="snow"] body {
+  background: linear-gradient(135deg, #f8fbff 0%, var(--bg-dark) 100%);
+}
+
+html[data-weather-theme="mist"] body {
+  background: linear-gradient(135deg, #f1f5f9 0%, var(--bg-dark) 100%);
+}
+
+html[data-weather-theme="storm"] body {
+  background: linear-gradient(135deg, #ffebee 0%, var(--bg-dark) 100%);
+}
+
+/* Dark mode tweaks */
+/* Additional dark mode styling applied through data-theme attribute */
+
+
+/* ============================================ */
+/* HEADER */
+/* ============================================ */
+
+.app-header {
+  background: var(--glass-light);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  padding: var(--spacing-lg);
+  box-shadow: var(--shadow-md);
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
+
+.header-content {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.app-logo {
+  height: 60px;
+  width: auto;
+  max-width: 300px;
+  object-fit: contain;
+  cursor: pointer;
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+
+.app-logo:hover {
+  transform: scale(1.05);
+}
+
+[data-theme="dark"] .app-logo {
+  filter: brightness(1);
+}
+
+[data-theme="light"] .app-logo {
+  filter: brightness(0.95);
+}
+
+.app-title {
+  display: none;
+}
+
+.header-controls {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+/* ============================================ */
+/* MAIN CONTENT */
+/* ============================================ */
+
+.app-main {
+  flex: 1;
+  max-width: 1200px;
+  width: 100%;
+  margin: 0 auto;
+  padding: var(--spacing-lg);
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+}
+
+/* ============================================ */
+/* SEARCH SECTION */
+/* ============================================ */
+
+.search-section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+}
+
+.search-container {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.search-container .input-wrapper {
+  flex: 1;
+  min-width: 250px;
+}
+
+.search-actions {
+  display: flex;
+  gap: var(--spacing-sm);
+}
+
+.quick-features {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+/* ============================================ */
+/* ALERTS & MESSAGES */
+/* ============================================ */
+
+.error-alert,
+.success-alert,
+.server-alert {
+  padding: var(--spacing-md);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+  box-shadow: var(--shadow-md);
+  animation: slideIn 0.3s ease-out;
+}
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateY(-10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.error-alert {
+  background: rgba(220, 53, 69, 0.1);
+  border: 1px solid rgba(220, 53, 69, 0.3);
+  color: #dc3545;
+}
+
+.success-alert {
+  background: rgba(40, 167, 69, 0.1);
+  border: 1px solid rgba(40, 167, 69, 0.3);
+  color: #28a745;
+}
+
+.server-alert {
+  background: rgba(255, 193, 7, 0.1);
+  border: 1px solid rgba(255, 193, 7, 0.3);
+  color: #ffc107;
+  padding: var(--spacing-md);
+}
+
+.server-alert code {
+  background: rgba(0, 0, 0, 0.1);
+  padding: 2px 6px;
+  border-radius: var(--radius-sm);
+  font-family: 'Courier New', monospace;
+}
+
+.alert-content {
+  display: flex;
+  gap: var(--spacing-md);
+  align-items: center;
+}
+
+.alert-icon {
+  font-size: 20px;
+}
+
+.alert-message {
+  flex: 1;
+}
+
+.alert-close {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 18px;
+  opacity: 0.6;
+  transition: var(--transition);
+}
+
+.alert-close:hover {
+  opacity: 1;
+}
+
+/* ============================================ */
+/* WELCOME SCREEN */
+/* ============================================ */
+
+.welcome-screen {
+  text-align: center;
+  padding: var(--spacing-xl);
+  color: var(--text-light);
+}
+
+.welcome-screen p {
+  font-size: 18px;
+  margin: var(--spacing-md) 0;
+}
+
+.welcome-screen p:first-child {
+  font-size: 32px;
+}
+
+/* ============================================ */
+/* RESPONSIVE DESIGN */
+/* ============================================ */
+
+@media (max-width: 768px) {
+  .app-header {
+    padding: var(--spacing-md);
+  }
+
+  .header-content {
+    flex-direction: column;
+    gap: var(--spacing-md);
+  }
+
+  .app-title {
+    font-size: 24px;
+  }
+
+  .app-main {
+    padding: var(--spacing-md);
+    gap: var(--spacing-md);
+  }
+
+  .search-container {
+    flex-direction: column;
+  }
+
+  .search-container .input-wrapper {
+    width: 100%;
+  }
+
+  .search-actions {
+    width: 100%;
+    justify-content: space-around;
+  }
+
+  .quick-features {
+    flex-direction: column;
+  }
+
+  .quick-features > * {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .app-container {
+    padding: 0;
+  }
+
+  .app-main {
+    padding: var(--spacing-sm);
+    gap: var(--spacing-sm);
+  }
+
+  .app-title {
+    font-size: 20px;
+  }
+}

@@ -1,0 +1,118 @@
+/**
+ * Search History Feature Styles - IMPROVED
+ * Uses existing theme variables from app-new.css
+ */
+
+.search-history-container {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-lg);
+  max-height: 500px;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-md);
+  overflow-y: auto;
+  padding-right: var(--spacing-sm);
+}
+
+.history-list::-webkit-scrollbar {
+  width: 6px;
+}
+
+.history-list::-webkit-scrollbar-track {
+  background: var(--glass-light);
+  border-radius: 10px;
+}
+
+.history-list::-webkit-scrollbar-thumb {
+  background: var(--primary-color);
+  border-radius: 10px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: var(--spacing-md);
+  background: var(--glass-light);
+  border-radius: var(--radius-lg);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+.history-item:hover {
+  transform: translateX(4px);
+  border-color: var(--primary-color);
+  box-shadow: var(--shadow-sm);
+}
+
+[data-theme="dark"] .history-item {
+  border-color: rgba(255, 255, 255, 0.1);
+}
+
+.history-info {
+  flex: 1;
+}
+
+.history-info h4 {
+  margin: 0 0 4px 0;
+  color: var(--text-light);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.history-info p {
+  margin: 0 0 4px 0;
+  font-size: 12px;
+  color: rgba(0, 0, 0, 0.6);
+}
+
+[data-theme="dark"] .history-info p {
+  color: rgba(255, 255, 255, 0.6);
+}
+
+.history-info small {
+  display: block;
+  font-size: 11px;
+  color: rgba(0, 0, 0, 0.5);
+}
+
+[data-theme="dark"] .history-info small {
+  color: rgba(255, 255, 255, 0.5);
+}
+
+.history-item .btn-danger {
+  opacity: 0;
+  transition: var(--transition);
+}
+
+.history-item:hover .btn-danger {
+  opacity: 1;
+}
+
+.clear-history-btn {
+  width: 100%;
+  margin-top: var(--spacing-md);
+  border-top: 1px solid rgba(0, 0, 0, 0.1);
+  padding-top: var(--spacing-md);
+}
+
+[data-theme="dark"] .clear-history-btn {
+  border-top-color: rgba(255, 255, 255, 0.1);
+}
+
+@media (max-width: 480px) {
+  .history-item {
+    flex-direction: column;
+    gap: var(--spacing-sm);
+  }
+  
+  .history-item .btn-danger {
+    opacity: 1;
+  }
+}
